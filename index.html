@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapheel Otusanya – Game Designer</title>
+<meta name="description" content="Game design portfolio of Kapheel Otusanya, a game design student at Birmingham City University.">
+<meta property="og:title" content="Kapheel Otusanya – Game Designer">
+<meta property="og:description" content="Game design portfolio of Kapheel Otusanya, a game design student at Birmingham City University.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 16 16 30 4 16Z' fill='%236d2fe0'/%3E%3Cpath d='M16 2 28 16 16 16Z' fill='%232de2e6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1a0b3b; --night-2:#2a1458; --on-night:#f1eaff; --on-night-muted:#bfaee6;
+  --paper:#f1ecfb; --card:#ffffff; --ink:#1a0b3b; --muted:#5b4a80;
+  --violet:#6d2fe0; --lilac:#cdb8ff; --pop:#ff5fb5; --chip:#e4d9fb;
+  --display:"Unbounded",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --notch:polygon(0 14px,14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#120726; --card:#1f1038; --ink:#f1eaff; --muted:#b9a8e0;
+        --violet:#a98aff; --chip:#2e1a56;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.6 var(--body)}
+a{color:var(--violet)}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1}
+
+/* Hero band */
+.band{background:var(--night);color:var(--on-night);padding-bottom:4.5rem;
+  background-image:radial-gradient(circle at 100% 0,var(--night-2) 0,transparent 45%)}
+header.top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.25rem 0}
+header.top strong{font:600 .95rem var(--display)}
+header.top a{color:var(--on-night);text-decoration:none;font-weight:700;margin-left:1.25rem}
+header.top a:hover{color:var(--pop)}
+.name{font-size:clamp(2.6rem,9.5vw,6.8rem);font-weight:900;letter-spacing:-.04em;line-height:.95;margin:2.5rem 0 2.5rem}
+.name span{display:block}
+.name span:last-child{color:var(--lilac);padding-left:.6em}
+.hero{display:grid;grid-template-columns:15rem 1fr;gap:2rem 3rem;align-items:start}
+.hero figure{margin:0;padding:7px;background:var(--pop);clip-path:var(--notch)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;clip-path:polygon(0 9px,9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+.loc{margin:.75rem 0 0;font-size:.95rem;color:var(--on-night-muted)}
+.hero h2{font-size:1.1rem;color:var(--pop);margin-bottom:.75rem}
+.lede{font-size:1.25rem;max-width:36rem;margin:0}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero figure{max-width:13rem}}
+
+/* Sections */
+section.block{padding:4rem 0 0}
+section.block>h2{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:900;letter-spacing:-.02em;margin-bottom:1.5rem;
+  display:inline-block;border-bottom:8px solid var(--pop);padding-bottom:.2rem}
+
+/* Skills as chips */
+.skills{display:grid;gap:1.75rem 2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.skills h3{font-size:1rem;margin-bottom:.8rem}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.skills li{background:var(--chip);padding:.3rem .85rem;font-weight:700;font-size:.95rem;clip-path:polygon(0 7px,7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
+
+.timeline{display:flex;align-items:center;gap:.5rem;max-width:30rem}
+.timeline .tl-dot{width:.8rem;height:.8rem;flex:none;background:#ff5fb5;transform:rotate(45deg)}
+.timeline .tl-dot:last-of-type{background:#2de2e6}
+.timeline .tl-bar{flex:1;height:.3rem;background:linear-gradient(90deg,#8f5bff,#2de2e6)}
+.timeline strong{margin-left:.5rem;white-space:nowrap}
+/* Projects */
+.project{background:var(--card);margin-bottom:1.25rem;border-left:10px solid var(--violet);
+  clip-path:var(--notch)}
+.project[open]{border-left-color:var(--pop)}
+.project summary,.project .head{list-style:none;padding:1.25rem 1.5rem;display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;align-items:start}
+.project summary{cursor:pointer}
+details.project summary::-webkit-details-marker{display:none}
+details.project summary::after{content:"+";grid-row:1;grid-column:2;width:2.2rem;height:2.2rem;display:grid;place-items:center;
+  background:var(--violet);color:#fff;font:900 1.3rem/1 var(--display)}
+details.project[open] summary::after{content:"\2212";background:var(--pop);color:var(--night)}
+.project h3{font-size:1.25rem;font-weight:600;line-height:1.25}
+.meta{grid-column:1/-1;color:var(--muted);font-size:.95rem}
+.summary-text{grid-column:1/-1}
+.body{padding:1.25rem 1.5rem 1.5rem;display:grid;gap:1.25rem 2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.body h4{font:600 .9rem var(--display);margin:0 0 .4rem;color:var(--violet)}
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.1rem}
+.body .wide{grid-column:1/-1}
+.body img{width:100%;height:auto;display:block}
+.body video{width:100%;height:auto;display:block;background:#000}
+.body figure.code{margin:0}
+.body figure.code img{width:100%;height:auto}
+.body figure.code figcaption{margin-top:.6rem}
+.body img.native{width:auto;max-width:100%}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.shots img{aspect-ratio:3/2;object-fit:cover}
+@media (max-width:600px){.shots{grid-template-columns:1fr}}
+.links a{margin-right:1.25rem;font-weight:700}
+
+/* Contact */
+.contact{margin:0 0 .5rem}
+.contact a{font:900 clamp(1.2rem,4.2vw,2.2rem) var(--display);word-break:break-word}
+footer{padding:4rem 0 3rem;color:var(--muted)}
+
+/* One page-load moment: the name drops in */
+@media (prefers-reduced-motion:no-preference){
+  .name span{animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+  .name span:last-child{animation-delay:.12s}
+  @keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .hero .portrait{animation:float-in 1.1s cubic-bezier(.2,.8,.2,1) .35s both}
+  .hero .about-text{animation:float-in 1.1s cubic-bezier(.2,.8,.2,1) .55s both}
+  .hero .edu{animation:float-in 1.1s cubic-bezier(.2,.8,.2,1) .75s both}
+  @keyframes float-in{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- Style pass 2: bands, floating blocks, selection ---- */
+::selection{background:var(--pop);color:var(--night)}
+.band{position:relative;overflow:hidden}
+.band .wrap{position:relative;z-index:1}
+.blocks{display:none}
+@media (min-width:1240px){
+  .blocks{display:block;position:absolute;top:7rem;right:1.5rem;width:10rem;height:22rem;z-index:0;pointer-events:none}
+}
+.blocks i{position:absolute;display:block;background:var(--lilac);box-shadow:0 7px 0 rgba(0,0,0,.35)}
+.blocks i:nth-child(1){left:14px;top:0;width:128px;height:26px}
+.blocks i:nth-child(2){left:6px;top:66px;width:120px;height:26px;background:#e6dbff}
+.blocks i:nth-child(3){left:0;top:128px;width:46px;height:46px;background:#f1eaff}
+.blocks i:nth-child(4){left:92px;top:122px;width:46px;height:46px;background:#f1eaff}
+.blocks i:nth-child(5){left:52px;top:214px;width:38px;height:38px;background:var(--pop)}
+.blocks i:nth-child(6){left:50px;top:286px;width:38px;height:38px;background:#e6dbff}
+@media (prefers-reduced-motion:no-preference){
+  .blocks i{animation:bob 4.5s ease-in-out infinite}
+  .blocks i:nth-child(2){animation-delay:-.8s}
+  .blocks i:nth-child(3){animation-delay:-1.6s}
+  .blocks i:nth-child(4){animation-delay:-2.4s}
+  .blocks i:nth-child(5){animation-delay:-3.2s}
+  .blocks i:nth-child(6){animation-delay:-3.9s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+}
+.band-skills{padding-bottom:4.5rem}
+.band-projects{background:var(--night);color:var(--on-night);padding-bottom:5rem;
+  background-image:radial-gradient(circle at 0 100%,var(--night-2) 0,transparent 50%)}
+.band-projects .project{--card:#ffffff;color:#1a0b3b}
+.band-projects .project .meta{color:#5b4a80}
+.band-projects .project .body h4,.band-projects .project a{color:#6d2fe0}
+@media (prefers-color-scheme:dark){
+  .band-projects .project{--card:#1f1038;color:#f1eaff}
+  .band-projects .project .meta{color:#b9a8e0}
+  .band-projects .project .body h4,.band-projects .project a{color:#b58cff}
+}
+.band-contact{background:linear-gradient(135deg,#6d2fe0 0%,#4a1fa8 100%);color:#fff;padding-bottom:0}
+.band-contact a{color:#fff}
+.band-contact a:hover{color:var(--pop)}
+.band-contact footer{color:rgba(255,255,255,.78);padding:4rem 0 2.5rem}
+
+/* Scroll reveal: sections float in as they come into view */
+.reveal{opacity:0;transform:translateY(48px)}
+.reveal.in{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+
+/* ---- Gradient pass: purple into teal (echoes the teal forest in The Abandoned Forest) ---- */
+:root{--teal:#2de2e6;--teal-deep:#0d7f8f}
+.band{background:linear-gradient(135deg,#1a0b3b 0%,#2a1458 48%,#0c6f80 135%)}
+.name span:last-child{color:var(--lilac);background:linear-gradient(90deg,var(--lilac) 0%,var(--teal) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+section.block>h2{border-bottom:0;padding-bottom:.45rem;background:linear-gradient(90deg,var(--pop),var(--teal)) left bottom/100% 8px no-repeat}
+.band-projects{background-color:var(--night);background-image:radial-gradient(circle at 100% 0,rgba(45,226,230,.20) 0,transparent 42%),radial-gradient(circle at 0 100%,var(--night-2) 0,transparent 50%)}
+.band-contact{background:linear-gradient(135deg,#6d2fe0 0%,#3d56cf 50%,#0d7f8f 100%)}
+.band-contact a:hover{color:var(--teal)}
+.band-skills{background:linear-gradient(180deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 88%,var(--teal-deep)) 100%)}
+.blocks i:nth-child(6){background:var(--teal)}
+.hero h2{color:var(--teal)}
+
+/* ---- Visual effects pass ---- */
+.progress{position:fixed;top:0;left:0;width:100%;height:4px;z-index:50;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--pop),var(--teal));pointer-events:none}
+.band::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.6px);background-size:28px 28px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.band::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--glow,0);transition:opacity .5s;
+  background:radial-gradient(460px circle at var(--mx,70%) var(--my,30%),rgba(45,226,230,.18),transparent 62%)}
+.blocks{transform:translate(calc(var(--px,0) * -16px),calc(var(--py,0) * -10px));transition:transform .25s ease-out}
+header.top a{background:linear-gradient(90deg,var(--pop),var(--teal)) left bottom/0 3px no-repeat;padding-bottom:4px;transition:background-size .25s ease}
+header.top a:hover{background-size:100% 3px;color:var(--on-night)}
+@media (hover:hover){
+  .project{transition:translate .25s ease,border-color .25s ease}
+  .project:hover{translate:6px 0;border-left-color:var(--teal)}
+  .project.reveal.in{transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),translate .25s ease,border-color .25s ease}
+}
+@media (prefers-reduced-motion:reduce){.blocks,.project,header.top a{transition:none}.project:hover{transform:none;translate:none}}
+
+/* ---- Falling particles (drawn behind the content, above the section backgrounds) ---- */
+.holding,.holding *{-webkit-user-select:none;user-select:none}
+.fall{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.band .wrap{z-index:2}
+.band-skills .wrap,.band-projects .wrap,.band-contact .wrap{position:relative;z-index:2}
+
+/* ---- Education card next to About me ---- */
+.hero{grid-template-areas:"portrait about" ". edu"}
+.hero .portrait{grid-area:portrait}.hero .about-text{grid-area:about}.hero .edu{grid-area:edu}
+.edu{background:rgba(255,255,255,.07);border-left:6px solid var(--teal);padding:1.1rem 1.2rem 1.3rem;clip-path:var(--notch)}
+.edu h3{font:600 .8rem var(--display);color:var(--on-night);margin:1rem 0 .3rem}
+.edu h3:first-of-type{margin-top:0}
+.edu .years{font:400 .8rem var(--body);color:var(--teal);margin-left:.5rem}
+.edu p,.edu ul{margin:0;font-size:.95rem;line-height:1.5;color:var(--on-night-muted)}
+.edu ul{list-style:none;padding:0}
+@media (min-width:1000px){.hero{grid-template-columns:15rem 1fr 15.5rem;grid-template-areas:"portrait about edu";gap:2rem 2.25rem}}
+@media (max-width:760px){.hero{grid-template-areas:"portrait" "about" "edu"}}
+
+/* ---- Structure pass: consistent project layout, project index, captions ---- */
+.section-intro{margin:0 0 1.5rem;max-width:40rem;color:var(--on-night-muted)}
+.proj-index ul{list-style:none;margin:0 0 2.25rem;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.proj-index a{display:block;height:100%;padding:.8rem 1rem;color:var(--on-night);text-decoration:none;background:rgba(255,255,255,.08);border-left:5px solid var(--teal);
+  clip-path:polygon(0 10px,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.proj-index a:hover,.proj-index a:focus-visible{background:rgba(255,255,255,.16)}
+.proj-index strong{display:block;font:600 .95rem var(--display);margin-bottom:.15rem}
+.proj-index span{font-size:.88rem;color:var(--on-night-muted)}
+.body .evidence figure.media{margin:0 0 1.25rem}
+.body .evidence figure.media:last-child{margin-bottom:0}
+.body .evidence figure.media img{width:100%;height:auto;display:block}
+.body .evidence figure.media img.native{width:auto;max-width:100%}
+.body .evidence .shots img{width:100%}
+.body figcaption{margin-top:.55rem;font-size:.92rem;color:#5b4a80}
+.body .related{margin:0;font-size:.95rem}
+.band-contact footer a{color:#fff}
+@media (prefers-color-scheme:dark){.body figcaption{color:#b9a8e0}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<canvas class="fall" aria-hidden="true"></canvas>
+<div class="band" id="top">
+<div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<header class="top">
+  <strong>Kapheel Otusanya</strong>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Project Prototyping</a><a href="#contact">Contact</a></nav>
+</header>
+
+<h1 class="name" aria-label="Kapheel Otusanya"><span>Kapheel</span><span>Otusanya</span></h1>
+
+<section id="about" class="hero" aria-labelledby="about-h">
+  <div class="portrait">
+    <figure><img src="images/portrait.jpg" width="720" height="900" alt="Portrait of Kapheel Otusanya" fetchpriority="high"></figure>
+    <p class="loc">Based in the West Midlands, UK</p>
+  </div>
+  <div class="about-text">
+    <h2 id="about-h">About me</h2>
+    <p class="lede">Hello, I am Kapheel Otusanya. I am a game designer and so far I have made many different game prototypes including platformers, running games, turn-based games and a shooter. I specialize in making platformers.</p>
+  </div>
+  <div class="edu" role="region" aria-labelledby="edu-h">
+    <h2 id="edu-h">Education</h2>
+    <h3>University <span class="years">2024–28</span></h3>
+    <ul><li>BA (Hons) Game Design</li></ul>
+    <h3>A-Levels <span class="years">2022–24</span></h3>
+    <ul><li>Sociology</li><li>Business</li><li>Computer Science</li></ul>
+    <h3>GCSEs <span class="years">2017–22</span></h3>
+    <ul><li>Mathematics</li><li>English</li><li>Science</li><li>Design &amp; Technology</li></ul>
+  </div>
+</section>
+</div>
+</div>
+
+<main>
+<div class="band-skills">
+<div class="wrap">
+<section id="skills" class="block" aria-labelledby="skills-h">
+  <h2 id="skills-h">Skills</h2>
+  <div class="skills" id="skills-grid"></div>
+</section>
+</div>
+</div>
+
+<div class="band-projects">
+<div class="wrap">
+<section id="projects" class="block" aria-labelledby="projects-h">
+  <h2 id="projects-h">Project Prototyping</h2>
+  <p class="section-intro">Four game prototypes. Each one explains the design decisions behind it, with gameplay evidence alongside.</p>
+  <nav class="proj-index" id="project-index" aria-label="Jump to a project"></nav>
+  <div id="project-list"></div>
+</section>
+</div>
+</div>
+
+<div class="band-contact">
+<div class="wrap">
+<section id="contact" class="block" aria-labelledby="contact-h">
+  <h2 id="contact-h">Contact</h2>
+  <p class="contact"><a href="tel:+447539569891">07539 569891</a></p>
+  <p class="contact"><a href="mailto:kapheelotusany@gmail.com">kapheelotusany@gmail.com</a></p>
+  <p><a href="https://github.com/HollowDev1">GitHub</a> · <a href="https://www.linkedin.com/in/kapheel-otusanya-2448b3332/">LinkedIn</a> · <a href="https://hollowdev1.itch.io/">itch.io</a> · <a href="CV.pdf">CV (PDF)</a></p>
+</section>
+<footer>© <span id="yr"></span> Kapheel Otusanya · <a href="#top">Back to top</a></footer>
+</div>
+</div>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THIS SECTION. Each project becomes an expandable entry.
+   - "image" is optional: put a file in an /images folder and use "images/name.png"
+   - Add or delete projects by copying a block between { and },
+   ============================================================ */
+const PROJECTS = [
+  {
+    id: "the-abandoned-forest",
+    title: "The Abandoned Forest",
+    meta: "2D platformer · Unity",
+    time: "1–2 weeks",
+    summary: "A pixel-art platformer set in a dark forest: run, jump across gaps and collect gems.",
+    decisions: "I created this so I can experiment with collectable systems and get more proficient at using them in platformers and knowing the appropriate places to use them.",
+    media: [
+      {type: "video", src: "videos/abandoned-forest-preview.mp4", poster: "images/abandoned-forest-poster.jpg", ratio: "1552 / 796",
+       caption: "Gameplay preview: running, jumping gaps and collecting gems."},
+      {type: "image", src: "images/moving-platform-code.png", alt: "Screenshot of the MovingPlatform C# script in a code editor, with Start, Update, OnCollisionEnter2D and OnCollisionExit2D methods",
+       caption: "This is the code I used to make the moving platforms. It lets them move back and forth between point A and point B."}
+    ],
+    feedback: "Playtesters noticed that the coin counter didn't carry over between levels and stopped counting coins altogether. I'll have to revisit the code to try and figure out what went wrong here.",
+    reflection: "After creating this prototype and receiving feedback, I learned how to make better use of collectables and how to place them appropriately, so moving forward I want to continue using them.",
+    links: [{label: "Play on itch.io", url: "https://hollowdev1.itch.io/for"}]
+  },
+  {
+    id: "platform-conundrum",
+    title: "Platform Conundrum",
+    meta: "3D puzzle platformer · Unreal Engine 5",
+    time: "1–2 weeks",
+    summary: "A puzzle platformer that subverts the genre by making the player stop and think.",
+    decisions: "I created this to test an example of a genre subversion. I thought this would be a good idea because normal platformers allow the player to progress as they wish and normally complete levels fast. However, this prototype forces the player to stop and think as they progress the invisible platforms whilst following the visible guide to help them get across.",
+    media: [
+      {type: "images", caption: "Screenshots of the prototype.", items: [
+        {src: "images/platform-conundrum.png", alt: "Third-person view of a grey mannequin character standing on a green circular platform in a 3D level, with floating white blocks and a blue sky behind"},
+        {src: "images/platform-conundrum-2.jpg", alt: "Side view of the grey mannequin character against a blue sky with clouds, with white blocks stacked in the distance"}
+      ]}
+    ],
+    feedback: "I had some of my peers playtest this prototype for me and give me their opinions based on how they found it. I received differing opinions from each playtester, but one general consensus was that there should be ways for the player to make the gameplay easier for themselves, so I used this feedback to then go and create my next prototype.",
+    reflection: "I learned that there must be a balance between difficulty and the player's frustration, meaning that the player should not be so frustrated that they do not enjoy playing, or the game so difficult that it is almost unplayable.",
+    related: [{label: "Led to", id: "paintforming"}],
+    links: []
+  },
+  {
+    id: "paintforming",
+    title: "Paintforming",
+    meta: "3D puzzle platformer · Unreal Engine 5",
+    time: "1–2 weeks",
+    summary: "A follow-up prototype with an equippable paint gun that highlights invisible platforms.",
+    decisions: "I took feedback from my previous prototype to create a paint gun so that the player can highlight invisible platforms to make it easier for the player to progress. Additionally, the paint gun can be equipped so the player can choose whether or not they want to make the game easier for themselves or not.",
+    media: [
+      {type: "video", src: "videos/paintforming-preview.mp4", poster: "images/paintforming-poster.jpg", ratio: "1928 / 1324",
+       caption: "This was taken during development to showcase how the weapon worked."},
+      {type: "image", native: true, src: "images/paintforming.png", alt: "Third-person view of a soldier character in blue armour aiming a rifle while standing on a dark, scorched grey platform, with white blocks floating in the blue sky behind",
+       caption: "Screenshot of the prototype showing the paint gun."}
+    ],
+    feedback: "The peers I had test my previous prototype tested this one and appreciated the changes made to accommodate their feedback and had a more positive review of this prototype over the last.",
+    reflection: "I have understood that adding ways for players to make a hard game easier is effective at keeping affected players enjoying the game.",
+    related: [{label: "Builds on", id: "platform-conundrum"}],
+    links: []
+  },
+  {
+    id: "furtive-advance",
+    title: "Furtive Advance",
+    meta: "3D escape platformer · Unreal Engine 5",
+    time: "1–2 weeks",
+    summary: "An escape prototype built to test a HUD with a simple bobbing waypoint.",
+    decisions: "I created this prototype because I wanted to test out making HUDs, so an escape game felt like the most appropriate type of genre to use a simple bobbing waypoint for.",
+    media: [
+      {type: "video", src: "videos/furtive-advance-preview.mp4", poster: "images/furtive-advance-poster.jpg", ratio: "1940 / 1126",
+       caption: "Gameplay preview: the waypoint marker shows the distance to the objective."},
+      {type: "image", src: "images/furtive-advance.jpg", alt: "Third-person view of a grey mannequin character standing in a dark room facing a doorway, with a red location pin and the distance 8 m above it",
+       caption: "Screenshot of the waypoint HUD."}
+    ],
+    feedback: "Playtesters found the concept and execution interesting and the consensus was that there should be more to do, so in future I would like to flesh out this idea and hopefully see more positive reviews on it.",
+    reflection: "I have begun to understand how to make use of HUD systems and how to use them effectively in future projects.",
+    links: []
+  }
+];
+
+const SKILLS = {
+  "Design": ["Level design and pacing","Player onboarding","Narrative and quest design","Playtesting and iteration"],
+  "Tools I have made use of": ["Unity (C#)","Unreal Engine 5 (Blueprints)","Miro / Figma","Twine","Maya"],
+  "Production": ["Design documentation","Agile / Trello","Git and GitHub","Team collaboration","Presenting and pitching"]
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const titleOf = id => (PROJECTS.find(p => p.id === id) || {}).title || id;
+
+function mediaHtml(m, p) {
+  const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
+  if (m.type === "video") {
+    return `<figure class="media"><video controls preload="metadata" style="aspect-ratio:${esc(m.ratio || "16 / 9")}" playsinline poster="${esc(m.poster)}" aria-label="Gameplay preview of ${esc(p.title)}"><source src="${esc(m.src)}" type="video/mp4"></video>${cap}</figure>`;
+  }
+  if (m.type === "images") {
+    return `<figure class="media"><div class="shots">${m.items.map(i => `<img src="${esc(i.src)}" alt="${esc(i.alt)}" loading="lazy">`).join("")}</div>${cap}</figure>`;
+  }
+  return `<figure class="media"><img${m.native ? ' class="native"' : ""} src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy">${cap}</figure>`;
+}
+
+const section = (title, inner) => `<div class="wide section"><h4>${title}</h4>${inner}</div>`;
+
+document.getElementById("project-index").innerHTML = `<ul>${PROJECTS.map(p =>
+  `<li><a href="#${p.id}"><strong>${esc(p.title)}</strong><span>${esc(p.meta)}</span></a></li>`).join("")}</ul>`;
+
+document.getElementById("project-list").innerHTML = PROJECTS.map(p => `
+  <details class="project" id="${p.id}" open>
+    <summary>
+      <h3>${esc(p.title)}</h3>
+      <span class="meta">${esc(p.meta)}</span>
+      <span class="summary-text">${esc(p.summary)}</span>
+    </summary>
+    <div class="body">
+      ${p.time ? section("Time spent working on", `<div class="timeline"><span class="tl-dot"></span><span class="tl-bar"></span><span class="tl-dot"></span><strong>${esc(p.time)}</strong></div>`) : ""}
+      ${p.decisions ? section("Design Decisions", `<p>${esc(p.decisions)}</p>`) : ""}
+      ${p.media && p.media.length ? `<div class="wide section evidence"><h4>Evidence</h4>${p.media.map(m => mediaHtml(m, p)).join("")}</div>` : ""}
+      ${p.feedback ? section("Playtesting and Feedback", `<p>${esc(p.feedback)}</p>`) : ""}
+      ${p.reflection ? section("Reflection", `<p>${esc(p.reflection)}</p>`) : ""}
+      ${p.related && p.related.length ? `<p class="wide related">${p.related.map(r => `${esc(r.label)} <a href="#${r.id}">${esc(titleOf(r.id))}</a>`).join(" · ")}</p>` : ""}
+      ${p.links.length ? `<div class="wide links">${p.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>` : ""}
+    </div>
+  </details>`).join("");
+
+/* Open a project if it was collapsed and someone follows a link to it */
+function openFromHash() {
+  const el = location.hash && document.getElementById(location.hash.slice(1));
+  if (el && el.tagName === "DETAILS") el.open = true;
+}
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
+
+document.getElementById("skills-grid").innerHTML = Object.entries(SKILLS).map(([k, v]) =>
+  `<div><h3>${esc(k)}</h3><ul>${v.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* Float sections in as they scroll into view (skipped if the visitor prefers reduced motion) */
+(function () {
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var targets = [];
+  document.querySelectorAll(".block").forEach(function (block) {
+    Array.prototype.forEach.call(block.children, function (el) {
+      if (el.id === "project-list") Array.prototype.forEach.call(el.children, function (c) { targets.push(c); });
+      else targets.push(el);
+    });
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  targets.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+})();
+
+/* Scroll progress bar + hero spotlight that follows the cursor */
+(function () {
+  var bar = document.querySelector(".progress");
+  function update() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.setProperty("--p", h > 0 ? Math.min(1, window.scrollY / h) : 0);
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+  var band = document.querySelector(".band");
+  if (window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    band.addEventListener("mousemove", function (e) {
+      var r = band.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      band.style.setProperty("--mx", x + "px");
+      band.style.setProperty("--my", y + "px");
+      band.style.setProperty("--px", ((x / r.width - 0.5) * 2).toFixed(3));
+      band.style.setProperty("--py", ((y / r.height - 0.5) * 2).toFixed(3));
+      band.style.setProperty("--glow", 1);
+    });
+    band.addEventListener("mouseleave", function () {
+      band.style.setProperty("--glow", 0);
+      band.style.setProperty("--px", 0);
+      band.style.setProperty("--py", 0);
+    });
+  }
+})();
+
+/* Falling particles: small squares (platform blocks) and diamonds (gems) in the site colours */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cv = document.querySelector(".fall");
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d");
+  var colors = ["#ff5fb5", "#2de2e6", "#8f5bff", "#cdb8ff"];
+  var w = 0, h = 0, dpr = 1, ps = [];
+  var held = false, mx = 0, my = 0, boost = 0, boostTarget = 0, lastMove = 0, extra = [];
+  var SKIP = "a,button,summary,input,textarea,select,video";
+  function make(initial) {
+    var gem = Math.random() < 0.4;
+    return {
+      x: Math.random() * w,
+      y: initial ? Math.random() * h : -20,
+      s: gem ? 5 + Math.random() * 6 : 3 + Math.random() * 4,
+      v: 18 + Math.random() * 40,
+      sway: 8 + Math.random() * 18,
+      ph: Math.random() * 6.28,
+      f: 0.3 + Math.random() * 0.6,
+      a: 0.25 + Math.random() * 0.4,
+      c: colors[Math.floor(Math.random() * colors.length)],
+      gem: gem
+    };
+  }
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.min(70, Math.round(w * h / 26000));
+    while (ps.length < n) ps.push(make(true));
+    ps.length = n;
+  }
+  /* Press and hold, then move the mouse: extra particles fall from the top of the screen and everything falls faster */
+  function burst(x, y) {
+    for (var k = 0; k < 4 && extra.length < 260; k++) {
+      var q = make(false);
+      q.x = Math.random() * w; q.y = -20 - Math.random() * 60;
+      q.v = 220 + Math.random() * 280; q.sway = 4 + Math.random() * 8;
+      q.a = 0.5 + Math.random() * 0.4;
+      extra.push(q);
+    }
+  }
+  document.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0 || (e.target.closest && e.target.closest(SKIP))) return;
+    held = true; mx = e.clientX; my = e.clientY;
+    document.documentElement.classList.add("holding");
+  });
+  function release() { held = false; document.documentElement.classList.remove("holding"); }
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
+  window.addEventListener("blur", release);
+  document.addEventListener("pointermove", function (e) {
+    if (!held) return;
+    mx = e.clientX; my = e.clientY; lastMove = performance.now();
+    burst(mx, my);
+  });
+  function drawP(p, x) {
+    ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
+    if (p.gem) {
+      ctx.beginPath();
+      ctx.moveTo(x, p.y - p.s); ctx.lineTo(x + p.s * 0.75, p.y);
+      ctx.lineTo(x, p.y + p.s); ctx.lineTo(x - p.s * 0.75, p.y);
+      ctx.closePath(); ctx.fill();
+    } else {
+      ctx.fillRect(x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+    }
+  }
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    ctx.clearRect(0, 0, w, h);
+    boostTarget = held && now - lastMove < 150 ? 5 : 1;
+    boost += (boostTarget - boost) * Math.min(1, dt * 6);
+    for (var e = extra.length - 1; e >= 0; e--) {
+      var q = extra[e];
+      q.y += q.v * dt; q.ph += q.f * dt;
+      if (q.y > h + 20) { extra.splice(e, 1); continue; }
+      drawP(q, q.x + Math.sin(q.ph) * q.sway);
+    }
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      p.y += p.v * boost * dt; p.ph += p.f * dt;
+      if (p.y > h + 20) { ps[i] = p = make(false); }
+      drawP(p, p.x + Math.sin(p.ph) * p.sway);
+    }
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
