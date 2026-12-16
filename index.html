@@ -67,6 +67,13 @@ section.block>h2{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:900;letter-spa
 .timeline .tl-dot:last-of-type{background:#2de2e6}
 .timeline .tl-bar{flex:1;height:.3rem;background:linear-gradient(90deg,#8f5bff,#2de2e6)}
 .timeline strong{margin-left:.5rem;white-space:nowrap}
+.band-featured{background-image:radial-gradient(circle at 0 0,rgba(255,95,181,.22) 0,transparent 40%),radial-gradient(circle at 100% 100%,rgba(143,91,255,.45) 0,transparent 55%),linear-gradient(180deg,#2a1066,#1b0b47)!important}
+.band-featured .project summary h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.band-featured .project .summary-text{font-size:1.1rem}
+.eyebrow{margin:0 0 .6rem;font-family:'Unbounded',system-ui,sans-serif;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#2de2e6}
+.bridge{display:flex;align-items:center;gap:.9rem;margin:2.2rem 0 0;padding:1rem 1.2rem;border-left:4px solid #ff5fb5;background:rgba(255,255,255,.08)}
+.bridge p{margin:0;font-size:1.05rem;color:#f1eaff}
+.bridge .tl-dot{width:.8rem;height:.8rem;flex:none;background:#2de2e6;transform:rotate(45deg)}
 /* Projects */
 .project{background:var(--card);margin-bottom:1.25rem;border-left:10px solid var(--violet);
   clip-path:var(--notch)}
@@ -231,7 +238,7 @@ header.top a:hover{background-size:100% 3px;color:var(--on-night)}
 <div class="wrap">
 <header class="top">
   <strong>Kapheel Otusanya</strong>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Project Prototyping</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#featured">Featured</a><a href="#projects">Other Prototypes</a><a href="#contact">Contact</a></nav>
 </header>
 
 <h1 class="name" aria-label="Kapheel Otusanya"><span>Kapheel</span><span>Otusanya</span></h1>
@@ -268,11 +275,26 @@ header.top a:hover{background-size:100% 3px;color:var(--on-night)}
 </div>
 </div>
 
+<div class="band-projects band-featured">
+<div class="wrap">
+<section id="featured" class="block" aria-labelledby="featured-h">
+  <p class="eyebrow">Final Prototype</p>
+  <h2 id="featured-h">Facility in the Abandoned Forest</h2>
+  <p class="section-intro">My featured prototype, played on itch.io.</p>
+  <div id="featured-project"></div>
+</section>
+<aside class="bridge" aria-label="About the prototypes below">
+  <span class="tl-dot" aria-hidden="true"></span>
+  <p>These prototypes below helped me learn how to develop this one.</p>
+</aside>
+</div>
+</div>
+
 <div class="band-projects">
 <div class="wrap">
 <section id="projects" class="block" aria-labelledby="projects-h">
-  <h2 id="projects-h">Project Prototyping</h2>
-  <p class="section-intro">Four game prototypes. Each one explains the design decisions behind it, with gameplay evidence alongside.</p>
+  <h2 id="projects-h">Other Prototypes</h2>
+  <p class="section-intro">Three more game prototypes. Each one explains the design decisions behind it, with gameplay evidence alongside.</p>
   <nav class="proj-index" id="project-index" aria-label="Jump to a project"></nav>
   <div id="project-list"></div>
 </section>
@@ -301,7 +323,8 @@ header.top a:hover{background-size:100% 3px;color:var(--on-night)}
 const PROJECTS = [
   {
     id: "the-abandoned-forest",
-    title: "The Abandoned Forest",
+    title: "Facility in the Abandoned Forest",
+    featured: true,
     meta: "2D platformer · Unity",
     time: "1–2 weeks",
     summary: "A pixel-art platformer set in a dark forest: run, jump across gaps and collect gems.",
@@ -394,10 +417,12 @@ function mediaHtml(m, p) {
 
 const section = (title, inner) => `<div class="wide section"><h4>${title}</h4>${inner}</div>`;
 
-document.getElementById("project-index").innerHTML = `<ul>${PROJECTS.map(p =>
+const FEATURED = PROJECTS.filter(p => p.featured), OTHERS = PROJECTS.filter(p => !p.featured);
+
+document.getElementById("project-index").innerHTML = `<ul>${OTHERS.map(p =>
   `<li><a href="#${p.id}"><strong>${esc(p.title)}</strong><span>${esc(p.meta)}</span></a></li>`).join("")}</ul>`;
 
-document.getElementById("project-list").innerHTML = PROJECTS.map(p => `
+const renderProject = p => `
   <details class="project" id="${p.id}" open>
     <summary>
       <h3>${esc(p.title)}</h3>
@@ -413,7 +438,10 @@ document.getElementById("project-list").innerHTML = PROJECTS.map(p => `
       ${p.related && p.related.length ? `<p class="wide related">${p.related.map(r => `${esc(r.label)} <a href="#${r.id}">${esc(titleOf(r.id))}</a>`).join(" · ")}</p>` : ""}
       ${p.links.length ? `<div class="wide links">${p.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>` : ""}
     </div>
-  </details>`).join("");
+  </details>`;
+
+document.getElementById("featured-project").innerHTML = FEATURED.map(renderProject).join("");
+document.getElementById("project-list").innerHTML = OTHERS.map(renderProject).join("");
 
 /* Open a project if it was collapsed and someone follows a link to it */
 function openFromHash() {
